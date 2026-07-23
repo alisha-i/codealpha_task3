@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fdf2f8;
+  --color-brand-100: #fce7f3;
+  --color-brand-500: #ec4899;
+  --color-brand-900: #831843;
+}
+
+@layer base {
+  :root {
+    --bg-color: #f8fafc; /* light gray/white background */
+    --text-color: #0f172a;
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --aurora-1: #fce7f3; /* pink-100 */
+    --aurora-2: #e0e7ff; /* indigo-100 */
+    --aurora-3: #fbcfe8; /* pink-200 */
+  }
+
+  .dark {
+    --bg-color: #000000; /* pure black */
+    --text-color: #f8fafc;
+    --glass-bg: rgba(20, 20, 20, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --aurora-1: transparent;
+    --aurora-2: transparent;
+    --aurora-3: transparent;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Aurora Background Animation */
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--bg-color);
+  transition: background-color 0.5s ease;
+}
+
+.aurora-blob {
+  position: absolute;
+  filter: blur(90px);
+  opacity: 0.7;
+  animation: float 10s infinite ease-in-out alternate;
+  border-radius: 50%;
+}
+
+.dark .aurora-blob {
+  display: none; /* Hide aurora in pure black mode */
+}
+
+.dark .aurora-bg {
+  /* Cute starry background using radial gradients */
+  background-image: 
+    radial-gradient(1px 1px at 25px 5px, white, transparent),
+    radial-gradient(1.5px 1.5px at 50px 25px, white, transparent),
+    radial-gradient(1.5px 1.5px at 125px 20px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(2px 2px at 50px 75px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(2px 2px at 15px 125px, rgba(255,255,255,0.6), transparent),
+    radial-gradient(1.5px 1.5px at 110px 80px, rgba(255,255,255,0.8), transparent),
+    radial-gradient(1px 1px at 75px 125px, white, transparent),
+    radial-gradient(1px 1px at 100px 50px, white, transparent);
+  background-size: 150px 150px;
+  animation: starFloat 60s linear infinite;
+}
+
+@keyframes starFloat {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: -300px 300px;
+  }
+}
+
+.aurora-blob-1 {
+  background-color: var(--aurora-1);
+  width: 50vw;
+  height: 50vw;
+  top: -10vw;
+  left: -10vw;
+  animation-duration: 12s;
+}
+
+.aurora-blob-2 {
+  background-color: var(--aurora-2);
+  width: 60vw;
+  height: 60vw;
+  bottom: -20vw;
+  right: -10vw;
+  animation-duration: 15s;
+  animation-delay: 2s;
+}
+
+.aurora-blob-3 {
+  background-color: var(--aurora-3);
+  width: 40vw;
+  height: 40vw;
+  top: 30vh;
+  left: 30vw;
+  animation-duration: 18s;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(5vw, 5vh) scale(1.1);
+  }
+  100% {
+    transform: translate(-5vw, -5vh) scale(0.9);
+  }
+}

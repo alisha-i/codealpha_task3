@@ -1,0 +1,12 @@
+{
+  "name": "project-vibe",
+  "version": "1.0.0",
+  "description": "Root configuration to run both client and server concurrently",
+  "scripts": {
+    "install-all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
